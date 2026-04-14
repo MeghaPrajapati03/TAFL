@@ -3,7 +3,7 @@
    Draws states and transitions as an SVG graph.
 ────────────────────────────────────────────────────────────────────────── */
 
-/*const SVG_NS = 'http://www.w3.org/2000/svg';
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 function makeSVG(w, h) {
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -226,7 +226,7 @@ function renderDFA(containerId, dfaStates) {
   document.getElementById(containerId).innerHTML = '';
   document.getElementById(containerId).appendChild(svg);
 }
-*/
+
 /* ──────────────────────────────────────────────────────────────────────────
    CORRECTED SVG RENDERING FOR DFA / NFA
    Fixes overlapping arrows by:
