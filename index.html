@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Regex to NFA - Thompson's Construction</title>
+  <link rel="stylesheet" href="style.css">
+  </head>
+<body>
+
+<h1>🔁 Regex → Finite Automaton</h1>
+<p class="subtitle">Thompson's Construction &amp; Subset Construction — NFA + DFA Builder</p>
+
+<!-- Input Card -->
+<div class="card">
+  <h2>Enter Regular Expression</h2>
+  <div class="input-row">
+    <input type="text" id="regexInput" placeholder="e.g.  (a|b)*abb" />
+    <button onclick="buildAutomaton()">Build →</button>
+  </div>
+
+  <div class="examples">
+    <span>Try:</span>
+    <span class="chip" onclick="loadExample('(a|b)*abb')">(a|b)*abb</span>
+    <span class="chip" onclick="loadExample('a*b+')">a*b+</span>
+    <span class="chip" onclick="loadExample('(ab|cd)*')">(ab|cd)*</span>
+    <span class="chip" onclick="loadExample('(0|1)*00')">(0|1)*00</span>
+    <span class="chip" onclick="loadExample('a?b*c')">a?b*c</span>
+  </div>
+
+  <div class="error" id="errorBox"></div>
+
+  <p style="margin-top:10px; font-size:0.8rem; color:#999;">
+    Operators: <code>|</code> union &nbsp;·&nbsp; <code>*</code> Kleene star &nbsp;·&nbsp;
+    <code>+</code> one-or-more &nbsp;·&nbsp; <code>?</code> optional &nbsp;·&nbsp;
+    <code>()</code> grouping &nbsp;·&nbsp; <code>ε</code> epsilon (or leave a group empty)
+  </p>
+</div>
+
+<!-- Stats -->
+<div class="card" id="statsCard" style="display:none;">
+  <h2>Automaton Summary</h2>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="num" id="statStates">0</div>
+      <div class="lbl">NFA States</div>
+    </div>
+    <div class="stat-box">
+      <div class="num" id="statTrans">0</div>
+      <div class="lbl">Transitions</div>
+    </div>
+    <div class="stat-box">
+      <div class="num" id="statAlpha">0</div>
+      <div class="lbl">Alphabet Size</div>
+    </div>
+    <div class="stat-box">
+      <div class="num" id="statDFA">0</div>
+      <div class="lbl">DFA States</div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Tabs -->
+<div class="card" id="mainCard" style="display:none;">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('nfa', this)">ε-NFA</button>
+    <button class="tab-btn" onclick="switchTab('dfa', this)">DFA</button>
+    <button class="tab-btn" onclick="switchTab('sim', this)">Simulate</button>
+  </div>
+
+  <!-- NFA Panel -->
+  <div class="tab-panel active" id="panel-nfa">
+    <div class="canvas-box" id="nfaCanvas"></div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="leg-circle start-leg"></span> Start state</div>
+      <div class="legend-item"><span class="leg-circle accept-leg"></span> Accept state (double ring)</div>
+      <div class="legend-item"><span class="leg-circle"></span> Normal state</div>
+      <div class="legend-item"><span style="color:#aaa; font-style:italic; font-size:0.85em;">--- ε</span> Epsilon transition</div>
+    </div>
+
+    <h3 style="font-size:0.9rem; color:#555; margin-top:16px; margin-bottom:4px;">Transition Table (δ)</h3>
+    <div id="nfaTable"></div>
+  </div>
+
+  <!-- DFA Panel -->
+  <div class="tab-panel" id="panel-dfa">
+    <div class="dfa-note">
+      🔄 Converted using <strong>Subset Construction</strong>. Each DFA state represents a set of NFA states.
+    </div>
+    <div class="canvas-box" id="dfaCanvas"></div>
+    <h3 style="font-size:0.9rem; color:#555; margin-top:16px; margin-bottom:4px;">DFA Transition Table (δ)</h3>
+    <div id="dfaTable"></div>
+  </div>
+
+  <!-- Simulate Panel -->
+  <div class="tab-panel" id="panel-sim">
+    <div class="sim-controls">
+      <input type="text" id="simInput" placeholder="Input string, e.g. abb" style="flex:1; min-width:160px;" />
+      <button onclick="simRun()" class="btn-secondary">▶ Run</button>
+      <button onclick="simStep()" class="btn-ghost">⏭ Step</button>
+      <button onclick="simReset()">↺ Reset</button>
+    </div>
+    <div class="sim-status" id="simStatus">Enter a string and click Run or Step.</div>
+    <div class="canvas-box" id="simCanvas"></div>
+    <div class="trace-wrap">
+      <h3>Execution Trace</h3>
+      <div id="traceBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Empty placeholder -->
+<div id="emptyState" class="empty-msg">
+  <div class="big">∑</div>
+  <p>Enter a regular expression above and click <strong>Build →</strong></p>
+</div>
+
+</body>
+
+<script src="script.js"></script>
+<script src="thompson.js"></script>
+<script src="parser.js"></script>
+<script src="nfa.js"></script>
+<script src="dfa.js"></script>
+<script src="graph.js"></script>
+<script src="svg.js"></script>
+<script src="transition.js"></script>
+<script src="stimulation.js"></script>
+<script src="main.js"></script>
+</html>
